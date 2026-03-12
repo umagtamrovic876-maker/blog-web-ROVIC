@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "users": {
+        "$userId": {
+            ".read": "auth != null",
+            ".write": "auth != null && ($userId === auth.uid || auth.token.email === 'umagtamrovic876@gmail.com')"
+        }
+    },
+    "posts": {
+        ".read": "data.child('status').val() === 'published' || (auth != null && auth.token.email === 'umagtamrovic876@gmail.com')",
+        "$postId": {
+            ".read": "data.child('status').val() === 'published' || (auth != null && (auth.token.email === 'umagtamrovic876@gmail.com' || data.child('authorId').val() === auth.uid))",
+            ".write": "auth != null && auth.token.email === 'umagtamrovic876@gmail.com'",
+            "comments": {
+               ".read": "true",
+               "$commentId": {
+                  ".write": "auth != null && (newData.child('authorId').val() === auth.uid || data.child('authorId').val() === auth.uid || auth.token.email === 'umagtamrovic876@gmail.com')"
+               }
+            }
+        }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "The user's display name" },
+        "email": { "type": "string", "format": "email", "description": "The user's email address" },
+        "role": { "type": "string", "enum": ["admin", "reader"], "description": "The user's role in the system" },
+        "photoURL": { "type": "string", "description": "URL to the user's profile picture" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the user account was created" }
+      },
+      "required": ["displayName", "email", "role"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A blog post article",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the post" },
+        "content": { "type": "string", "description": "The full markdown content of the post" },
+        "excerpt": { "type": "string", "description": "A short summary of the post" },
+        "authorId": { "type": "string", "description": "UID of the author" },
+        "authorName": { "type": "string", "description": "Display name of the author" },
+        "status": { "type": "string", "enum": ["draft", "published"], "description": "Publication status" },
+        "featuredImageUrl": { "type": "string", "description": "URL of the featured image" },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "List of tags" },
+        "isFeatured": { "type": "boolean", "description": "Whether this post is featured on the homepage" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the post was created" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "When the post was last updated" }
+      },
+      "required": ["title", "content", "authorId", "status", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A comment on a blog post",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "description": "The ID of the post this comment belongs to" },
+        "authorId": { "type": "string", "description": "UID of the commenter" },
+        "authorName": { "type": "string", "description": "Display name of the commenter" },
+        "content": { "type": "string", "description": "The text of the comment" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the comment was posted" }
+      },
+      "required": ["postId", "authorId", "authorName", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Blog posts"
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments on a specific post"
+    }
+  }
+}
